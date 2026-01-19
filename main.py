@@ -11,6 +11,10 @@ def main():
     #Get new instance of pygame GUI screen 
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT)) 
 
+    # Configure FPS 
+    clock = pygame.time.Clock() 
+    dt = 0 # delta time 
+
     # game loop 
     while True: 
         log_state()
@@ -24,6 +28,9 @@ def main():
             if event.type == pygame.QUIT: 
                 return 
 
+        elapsed = clock.tick(60) # returns time elapsed since last time called
+        dt = elapsed/1000 #convert to seconds and save in delta 
+        
 
 if __name__ == "__main__":
     main()
