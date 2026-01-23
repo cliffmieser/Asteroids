@@ -1,4 +1,5 @@
 import pygame
+from player import Player
 from constants import SCREEN_WIDTH, SCREEN_HEIGHT
 from logger import log_state
 
@@ -15,13 +16,17 @@ def main():
     clock = pygame.time.Clock() 
     dt = 0 # delta time 
 
+    # Create player instance 
+    player = Player(SCREEN_WIDTH//2, SCREEN_HEIGHT//2) 
+
     # game loop 
     while True: 
         log_state()
 
         # Loop for getting all events inside game window
         for event in pygame.event.get():
-            screen.fill((0, 0, 0)) # Fill screen with black 
+            screen.fill((0, 0, 0)) # Fill screen with black
+            player.draw(screen) 
             pygame.display.flip() #Refresh screen at end of each iteration 
 
             # Close game window if 'x' is pressed 
