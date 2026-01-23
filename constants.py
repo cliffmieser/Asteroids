@@ -6,3 +6,6 @@ LINE_WIDTH = 2
 
 #player turning speed 
 PLAYER_TURN_SPEED = 300
+
+#player speed 
+PLAYER_SPEED = 200 
