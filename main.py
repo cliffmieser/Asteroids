@@ -27,6 +27,9 @@ def main():
         for event in pygame.event.get():
             screen.fill((0, 0, 0)) # Fill screen with black
             player.draw(screen) 
+            player.update(dt)
+
+            
             pygame.display.flip() #Refresh screen at end of each iteration 
 
             # Close game window if 'x' is pressed 
