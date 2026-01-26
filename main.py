@@ -50,13 +50,15 @@ def main():
         screen.fill((0, 0, 0)) # Fill screen with black
         updatable.update(dt)
 
+        # Check for collisions between asteroids and shots
         for asteroid in asteroids: 
             for shot in shots: 
-                if shot.collides_with(asteroid):
-                    asteroid.kill()
+                if shot.collides_with(asteroid): # If shot hits asteroid
+                    log_event("asteroid_shot") 
+                    # asteroid.kill()
+                    asteroid.split()
                     shot.kill()
-                    log_event("asteroid_shot")
-            if player.collides_with(asteroid):
+            if player.collides_with(asteroid): # If player collides with asteroid
                 log_event("player_hit") 
                 print("Game over!")
                 sys.exit()
